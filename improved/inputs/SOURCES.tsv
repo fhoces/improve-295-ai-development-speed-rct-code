@@ -1,0 +1,6 @@
+file	public address	date	sha256
+madeup/assignment.csv	none: MADE UP by test/make_fake.py, seed 295 (row order and after-pass events from seed 296, added at the second check); the real files are internal to Google	2026-12-28	6d956551f9c1b943a721e75f8f40bdd796bebb615a0398f948ce7a311fff5951
+madeup/levels.csv	none: MADE UP by test/make_fake.py, seed 295 (row order and after-pass events from seed 296, added at the second check); the real files are internal to Google	2026-12-28	9a66b98049b322b760b329ea1a622e735b4ba245737d25b077f4bcd6583395a0
+madeup/pretask_questionnaire.csv	none: MADE UP by test/make_fake.py, seed 295 (row order and after-pass events from seed 296, added at the second check); the real files are internal to Google	2026-12-28	bd27f573569bc325fbef28d3ec4bdc6038c5a17742788c8c4e45a6aa723c46d4
+madeup/telemetry_events.csv	none: MADE UP by test/make_fake.py, seed 295 (row order and after-pass events from seed 296, added at the second check); the real files are internal to Google	2026-12-28	140f9391cd49ad83dbaa1eac44f7d2b96698be0045f519feed17bce51ab70657
+paper	https://arxiv.org/abs/2410.12944v3 (PDF)	2024-11-11 (v3)	13b576262c68be8f626a442a454b0e071c2290bedf2ca9eb9d317010d03cbb54

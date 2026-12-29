@@ -1,0 +1,17 @@
+choice	switch	default	alternatives	place in the paper	why
+C1 base of the log	LOG_BASE	natural	10	p. 6 equation and percent formula; Table I	Table I mean 4.46 gives 86 minutes against a mean of 104.4; (1-exp(b)) needs the natural log
+C2 unit of time	TIME_UNIT	minutes	none	pp. 7-8	results and Table I are in minutes
+C3 idle time	IDLE_TIME, IDLE_CAP_MINUTES	span from workspace creation to last interaction	active time, gaps cut at 10 minutes	p. 5, IV-B-1	the paper's wording; idle time not discussed
+C4 non-completers	NONCOMPLETERS	include	drop (N = 93)	p. 7; Table I count 96; Table III N = 96	96 worked on the task, 93 completed
+C5 blank TopLangCpp	MISSING_TOPLANG	listwise in Models 1 and 3 (N = 95)	none	Table I count 95	usual default; Model 2 does not use it
+C6 standard errors	SE_TYPE	classical	HC1, HC3	Table III caption	not stated; classical fits the moments check
+C7 constant	CONSTANT	included	none in the main run	p. 6 equation (no constant); Table III (Constant printed)	Table III prints a constant
+C8 confidence interval	CI_TYPE	t with n-k df	normal	p. 8 and footnote 2	not stated
+C9 hours of coding	HOURS_CUT	1 if 5 or more hours a day	none	p. 5	stated
+C10 high-frequency areas	HIGH_FREQ, BLANK_AREA	more than once a week = 1; blank = 0	blank = missing	p. 6	threshold stated; answer scale and blanks not stated
+C11 Level	none	linear 3 to 7	none	p. 5	stated
+C12 DataLogExp	EXPERTISE_CODES	0 to 3	none	p. 6	end labels stated, middle labels ours
+C13 treatment	AI_ARM	1 = AI arm	none	p. 5	stated
+C14 telemetry surfaces	none	all events of the participant	none	p. 5	workspace and adjoining surfaces count
+C15 t-test sample	TTEST_SAMPLE	completers, Welch	all 96	p. 8	printed group N 47 and 46, df 83.6
+software	none	Python 3, numpy, scipy	none	not stated	free

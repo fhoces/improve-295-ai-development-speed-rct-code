@@ -1,0 +1,59 @@
+Checks of study 295, our code on MADE-UP files (they say nothing about the study). Run Mon Dec 28 16:32:33 PST 2026
+PASSED	T1 N in analysis file	ours=96	target=96
+PASSED	T1 AI arm	ours=48	target=48
+PASSED	T1 non-completers kept	ours=3	target=3
+PASSED	T1 TopLangCpp non-missing	ours=95	target=95
+PASSED	T1 Level range	ours=(3, 7)	target=within 3..7
+PASSED	T1 NbrHighFreqAreas range	ours=(0, 12)	target=within 0..13
+PASSED	T2 Model 2 Constant coef	ours=5.70449506	target=5.70449506
+PASSED	T2 Model 2 Constant se	ours=0.23882773	target=0.23882773
+PASSED	T2 Model 2 ExpCon coef	ours=-0.32872182	target=-0.32872182
+PASSED	T2 Model 2 ExpCon se	ours=0.10865309	target=0.10865309
+PASSED	T2 Model 2 AvgProgHrsDay coef	ours=-0.29753836	target=-0.29753836
+PASSED	T2 Model 2 AvgProgHrsDay se	ours=0.11970264	target=0.11970264
+PASSED	T2 Model 2 Level coef	ours=-0.18632048	target=-0.18632048
+PASSED	T2 Model 2 Level se	ours=0.05163197	target=0.05163197
+PASSED	T2 Model 2 NbrHighFreqAreas coef	ours=0.00087835	target=0.00087835
+PASSED	T2 Model 2 NbrHighFreqAreas se	ours=0.01818799	target=0.01818799
+PASSED	T2 Model 2 adj R2	ours=0.23005973	target=0.23005973
+PASSED	T3 base run passes T1 and T2	ours=True	target=True
+PASSED	T3 planted error a_hours_cut_at_4 is caught	ours=True	target=True
+PASSED	T3 planted error b_once_a_week_high is caught	ours=True	target=True
+PASSED	T3 planted error c_arms_swapped is caught	ours=True	target=True
+PASSED	T3 planted error d_log10 is caught	ours=True	target=True
+PASSED	T3 planted error e_noncompleters_dropped is caught	ours=True	target=True
+PASSED	T3 planted error f_time_ends_at_tests_passed is caught	ours=True	target=True
+PASSED	T3 planted error g_levels_merged_by_row_order is caught	ours=True	target=True
+FAILED	T4 moments Model 2 Constant coef	ours=5.3893	target=5.41
+PASSED	T4 moments Model 2 Constant se	ours=0.3691	target=0.37
+OFF BY INPUT ROUNDING	T4 moments Model 2 ExpCon coef	ours=-0.2331	target=-0.24
+PASSED	T4 moments Model 2 ExpCon se	ours=0.1377	target=0.14
+PASSED	T4 moments Model 2 AvgProgHrsDay coef	ours=-0.3773	target=-0.38
+PASSED	T4 moments Model 2 AvgProgHrsDay se	ours=0.1470	target=0.15
+OFF BY INPUT ROUNDING	T4 moments Model 2 Level coef	ours=-0.1539	target=-0.16
+PASSED	T4 moments Model 2 Level se	ours=0.0776	target=0.08
+PASSED	T4 moments Model 2 NbrHighFreqAreas coef	ours=-0.0009	target=0.00
+PASSED	T4 moments Model 2 NbrHighFreqAreas se	ours=0.0251	target=0.03
+PASSED	T4 moments Model 2 adj R2	ours=0.0908	target=0.095
+PASSED	T4 moments Model 2 model p	ours=0.0128	target=0.011
+INFO	T4 moments Model 2 ExpCon p and CI	ours=p 0.094, CI -0.507 to 0.040	target=p 0.086, CI -0.51 to 0.03
+INFO	T4 diagnostic, HC1 s.e. of ExpCon on the moment matrix (not meaningful for HC: depends on fourth moments of a made-up matrix)	ours=0.1559	target=0.14
+INFO	T4 diagnostic, HC3 s.e. of ExpCon on the moment matrix (not meaningful for HC: depends on fourth moments of a made-up matrix)	ours=0.1635	target=0.14
+DIAGNOSTIC	20000 valid draws of Table I within rounding
+DIAGNOSTIC	Constant	range 5.350 to 5.431	printed 5.41	share of draws rounding to it 0.104
+DIAGNOSTIC	ExpCon	range -0.247 to -0.220	printed -0.24	share of draws rounding to it 0.371
+DIAGNOSTIC	AvgProgHrsDay	range -0.394 to -0.360	printed -0.38	share of draws rounding to it 0.554
+DIAGNOSTIC	Level	range -0.161 to -0.147	printed -0.16	share of draws rounding to it 0.363
+DIAGNOSTIC	NbrHighFreqAreas	range -0.003 to 0.001	printed 0.00	share of draws rounding to it 1.000
+DIAGNOSTIC	draws that give Constant 5.41, ExpCon -0.24 and Level -0.16 together	0.047
+RUNS	defaults=None	N 96	ExpCon -0.3287 se 0.1087	Welch N 93
+RUNS	LOG_BASE=10	N 96	ExpCon -0.1428 se 0.0472	Welch N 93
+RUNS	IDLE_TIME=active	N 96	ExpCon -0.3131 se 0.1070	Welch N 93
+RUNS	NONCOMPLETERS=drop	N 93	ExpCon -0.3190 se 0.1108	Welch N 93
+RUNS	SE_TYPE=HC1	N 96	ExpCon -0.3287 se 0.1105	Welch N 93
+RUNS	SE_TYPE=HC3	N 96	ExpCon -0.3287 se 0.1138	Welch N 93
+RUNS	CI_TYPE=normal	N 96	ExpCon -0.3287 se 0.1087	Welch N 93
+RUNS	BLANK_AREA=missing	N 93	ExpCon -0.3454 se 0.1110	Welch N 93
+RUNS	CONSTANT=False	N 96	ExpCon 0.0589 se 0.2881	Welch N 93
+RUNS	TTEST_SAMPLE=all	N 96	ExpCon -0.3287 se 0.1087	Welch N 96
+PASSED	T5 clean copy in mktemp -d: made-up inputs and out/ files identical	ours=1	target=1

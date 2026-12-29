@@ -1,0 +1,81 @@
+FROZEN NOTE, study 295, written before any result of ours was computed.
+Clock (pasted from the command date): Mon Dec 28 16:24:16 PST 2026
+
+Study: "How much does AI impact development speed? An enterprise-based randomized controlled trial", Paradis, Grey, Madison, Nam,
+Macvean, Meimand, Zhang, Ferrari-Church, Chandra (Google). Edition built from: arXiv 2410.12944v3 (11 Nov 2024), the PDF
+(12 pages, sha256 13b57626...cbb54). The arXiv abstract page of the same v3 was also saved; it is not a second edition.
+[Local file paths in this paragraph replaced by the second check for the public copy.] The ICSE-SEIP 2025 proceedings copy (DOI 10.1109/icse-seip66354.2025.00060,
+pages 618-629, IEEE Xplore) is behind a paywall and was not read; its 12 pages match the arXiv length.
+
+Route: 3 (key data private, method described in detail). Level sought: 4, marks "our code, never run on the authors' data".
+
+MAIN NUMBER. Table III (PDF page 8), Model 2 ("Dev"): OLS of LogToT on a constant, ExpCon, AvgProgHrsDay, Level, NbrHighFreqAreas,
+N = 96. ExpCon -0.24 (s.e. 0.14), p = 0.086, 95% CI [-0.51, 0.03] (text p. 8 and footnote 2); effect (1 - exp(b)) x 100 = 21 percent.
+Other Model 2 entries: Constant 5.41 (0.37), AvgProgHrsDay -0.38 (0.15), Level -0.16 (0.08), NbrHighFreqAreas 0.00 (0.03),
+Adj. R2 0.095, model p 0.011.
+
+MATCH RULE. Our code cannot run on the authors' data, so the main number is never matched; the level is 4 whatever the made-up runs give.
+The only check against printed numbers is the MOMENTS CHECK below (in test/ only): OLS depends on the data only through means, SDs and
+correlations, which Table I prints for the five Model 2 variables (N = 96). A 96-row matrix with exactly these moments is built in test/
+and passed through our estimator function. Pass: each Model 2 coefficient and s.e. rounds to the printed two digits; Adj. R2 within
+0.005 and model p within 0.005 of the print. Because Table I rounds correlations to two digits, a miss of one unit in the last digit is
+reported as "off by input rounding", not as a pass. This check is arithmetic on printed values: it tests the choices below, it adds
+nothing to the level.
+
+INPUTS (the real ones are internal to Google; the made-up files copy their shape as the paper describes it; column names are ours):
+ assignment.csv            participant_id, condition (AI / noAI). 96 rows, 48 per arm (p. 7). Randomized after the pre-task questionnaire.
+ telemetry_events.csv      participant_id, timestamp (ISO 8601, UTC), surface (workspace / code_search / debugger / build), event
+                           (workspace_created, edit, search, build, test_run, all_tests_passed, ...). Time on task starts at
+                           workspace_created and ends at the last IDE interaction (p. 5, IV-B-1). Completion = all tests passed (p. 4).
+ pretask_questionnaire.csv participant_id, coding_hours_per_day (whole hours 0 to 7, "8 or more"), ai_freq_<area> for the 13 areas named
+                           on p. 6 (seven-point frequency scale, our wording), top_languages (up to three, ";" separated, one blank as in
+                           Table I count 95), datalog_expertise (Learner, Practitioner, Advanced, Expert = 0 to 3; middle labels ours).
+ levels.csv                participant_id, level (3 to 7), from the internal level table (p. 5).
+Made-up files: 96 participants, 3 non-completers, one blank top_languages, a few blank area answers, events in time order per person.
+
+CHOICES (switch name in code/settings.py; default; place in the paper; why)
+ C1 log_base: natural. Table I mean LogToT 4.46 gives 86 minutes against a mean of 104.4 minutes (right skew, p. 7); log10 would give
+    about 2.0. The percent formula (1-exp(b)) on p. 6 needs the natural log. Alternative: 10.
+ C2 time_unit: minutes (results in minutes, p. 7-8; 4.46 fits minutes, not seconds or hours).
+ C3 idle_time: span = last event minus workspace_created, idle gaps kept (p. 5 wording). Alternative: active, gaps above
+    idle_cap_minutes (default 10) cut to that cap. Not stated in the paper.
+ C4 noncompleters: include, with time to their last interaction. Table I LogToT count 96, Table III "N = 96", "A total of 96
+    participants worked on the task" (p. 7). Alternative: drop (N = 93). Not stated.
+ C5 missing TopLangCpp: listwise deletion in models that use it (Models 1 and 3, N = 95), as R lm does. Model 2 does not use it.
+ C6 se_type: classical OLS (homoskedastic), as R lm and the caption "standard error". Alternatives: HC1, HC3. Not stated.
+ C7 constant: included (Table III prints a Constant; the printed equation on p. 6 omits it).
+ C8 ci: t-based with n-k degrees of freedom (as R confint). Alternative: normal 1.96. Not stated.
+ C9 AvgProgHrsDay: 1 if hours per day >= 5, else 0 (p. 5: "0 = zero to four hours ... 1 = five or more").
+ C10 NbrHighFreqAreas: area = 1 if use is more than once a week ("A few times a week", "Daily", "Several times a day"), 0 if once a week
+    or less (p. 6); sum over 13 areas. Blank area answer: blank_area = zero (default) or missing (row dropped). Not stated.
+ C11 Level: linear, 3 to 7. C12 DataLogExp: 0 to 3 numeric. C13 ExpCon = 1 for the AI arm.
+ C14 telemetry surfaces: every event of the participant in the study workspace and adjoining surfaces counts (p. 5).
+ C15 runner-up t-test (p. 8): Welch, on log time, completers only (the printed group Ns are 47 and 46, df 83.6), reported, not a level.
+ Software: Python 3 with numpy and scipy (the authors' software is not stated; their figures look like base R).
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (test/run_tests.py):
+ T1 counts on the made-up files: N = 96, 48 per arm, 3 non-completers kept, TopLangCpp non-missing 95, Level 3..7, NbrHighFreqAreas 0..13.
+ T2 independent version in test/ (variables rebuilt separately, model fitted with statsmodels) equals our Model 2 to 1e-8 (coef, s.e.).
+ T3 planted errors, each in a temporary copy of code/, each must make T1 or T2 fail: (a) hours cut at >= 4; (b) "About once a week"
+    counted as high; (c) arms swapped in the merge; (d) log10 in place of ln; (e) non-completers dropped while the switch says include.
+ T4 moments check above.
+ T5 clean-copy run in mktemp -d gives the same out/ files.
+
+WHAT I HAD SEEN BEFORE WRITING THIS: the printed Tables I, II, III and the text of pp. 4-9. No number of ours computed yet.
+
+ADDED Mon Dec 28 16:26:36 PST 2026 (after the first test run; nothing above changed):
+ - T2 failed at the first run only because code/run_all.py wrote table3.tsv with 6 decimals while T2 compares at 1e-8. Fix: table3.tsv
+   now written with 10 decimals. The T3 results of that run do not count (the base run failed too); T3 is rerun.
+ - T4 first run: Constant 5.389 (print 5.41) failed; ExpCon -0.233 (print -0.24) and Level -0.154 (print -0.16) off by one unit.
+   Diagnostic added after seeing this, marked as such: Table I's means, SDs and correlations are each drawn uniformly within their
+   rounding interval (+/- 0.005) 20,000 times, and the share of draws whose Model 2 rounds to each printed value is reported. It explains
+   or fails to explain the gap; it changes no choice.
+
+ADDED BY THE SECOND CHECK, Mon Dec 28 16:32:56 PST 2026 (nothing above changed):
+ - Not recorded above: at 16:27:35, after the line of 16:26:36, the typed list of the 13 area names in code/settings.py was replaced by
+   reading the ai_freq_ columns from the file header, with a stop when there are not 13. Copies of the earlier code give identical
+   out/ files, so no number moved.
+ - The made-up files were changed by the checker: levels.csv and the questionnaire now come in their own row order, and about a third
+   of completers have IDE events after all tests passed. Two planted errors (time ending at the test pass; levels merged by row order)
+   had passed every test on the earlier files. They are now T3 (f) and (g), and both are caught. Results on made-up files changed
+   (Model 2 ExpCon -0.3437 to -0.3287); they say nothing about the study. The moments check does not use these files and is unchanged.

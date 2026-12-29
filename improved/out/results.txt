@@ -1,0 +1,7 @@
+Our code, never run on the authors' data.
+MAIN (model2_dev): ExpCon -0.3287 (se 0.1087, p 0.0032, 95% CI -0.545 to -0.113); effect (1-exp(b))*100 = 28.0 percent less time
+model1_complete: N = 95 (1 rows dropped for a blank), adj R2 0.247, model p 0.000
+model2_dev: N = 96 (0 rows dropped for a blank), adj R2 0.230, model p 0.000
+model3_task: N = 95 (1 rows dropped for a blank), adj R2 0.090, model p 0.009
+Welch t-test on log time (completers): t(90.7) = 2.94, p = 0.004; N 48 AI, 45 no AI; mean minutes 101.6 AI, 144.1 no AI
+rows in analysis file: 96; notes: 0
