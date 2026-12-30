@@ -59,3 +59,7 @@ With the authors' records in the same four files, the second command would give 
 
 ## 9. Files
 There is no `original/` folder: the authors published no code or data. `improved/` holds `code/` (settings, pipeline, one command), `test/` (made-up file generator, tests, moments check, rounding diagnostic, switch runs), `out/` (results on made-up files, checks, choices), `inputs/SOURCES.tsv` (what each input is and the hash of each made-up file) and `log/frozen.txt` (the choices fixed before any run, with dated lines added later).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 3 of 6, does not change.
