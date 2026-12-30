@@ -5,8 +5,8 @@
 | Study | How much does AI impact development speed? An enterprise-based randomized controlled trial |
 | Authors | Elise Paradis, Kate Grey, Quinn Madison, Daye Nam, Andrew Macvean, Vahid Meimand, Nan Zhang, Ben Ferrari-Church, Satish Chandra (Google), 2024 |
 | Version used | arXiv 2410.12944v3, 11 November 2024 (https://arxiv.org/abs/2410.12944v3). The ICSE-SEIP 2025 proceedings copy (DOI 10.1109/icse-seip66354.2025.00060, pages 618-629) is behind a paywall and was not read. |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from per-participant records to Table III; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from per-participant records to Table III; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.06 dollars at API list prices: 2.10 for the searches, the code and its checks and 1.96 for the second check and this repository |
